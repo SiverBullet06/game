@@ -1,0 +1,209 @@
+﻿/* =========================================
+   GIAO DIỆN CYBERPUNK VIP PRO - TRƯỞNG NHÓM DƯƠNG
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Rajdhani', sans-serif; /* Font chuẩn Game */
+}
+
+/* Nền vũ trụ chuyển màu động liên tục */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(45deg, #0f0c29, #302b63, #24243e, #0a0a0a);
+    background-size: 400% 400%;
+    animation: gradientBGMotion 15s ease infinite;
+    padding: 20px;
+    color: #fff;
+}
+
+@keyframes gradientBGMotion {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Khung Kính mờ (Glassmorphism) + Đổ bóng Neon */
+.container {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    background: rgba(16, 16, 28, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.1), inset 0 0 20px rgba(0, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+/* Cột điều khiển bên trái */
+.control-panel {
+    width: 320px;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.4);
+    border-right: 1px solid rgba(0, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+    .control-panel h2 {
+        text-align: center;
+        color: #0ff;
+        text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+        letter-spacing: 3px;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .control-panel hr {
+        border: none;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(0,255,255,0.5), transparent);
+        margin: 10px 0;
+    }
+
+    .control-panel label {
+        font-size: 16px;
+        color: #0ff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* Thẻ Select kiểu viễn tưởng */
+    .control-panel select {
+        width: 100%;
+        padding: 10px;
+        background: rgba(0, 255, 255, 0.05);
+        border: 1px solid rgba(0, 255, 255, 0.4);
+        color: #fff;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: bold;
+        outline: none;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+        .control-panel select:focus {
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            border-color: #0ff;
+        }
+
+        .control-panel select option {
+            background: #10101c;
+            color: #0ff;
+        }
+
+/* =========================================
+   HIỆU ỨNG NÚT BẤM NEON ĐỈNH CAO
+========================================= */
+.btn-neon {
+    padding: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+    background: transparent;
+    border: 2px solid;
+    border-radius: 5px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+    /* Màu từng nút */
+    .btn-neon.blue {
+        border-color: #00c6ff;
+        text-shadow: 0 0 5px #00c6ff;
+        box-shadow: inset 0 0 10px rgba(0,198,255,0.2);
+    }
+
+    .btn-neon.green {
+        border-color: #38ef7d;
+        text-shadow: 0 0 5px #38ef7d;
+        box-shadow: inset 0 0 10px rgba(56,239,125,0.2);
+        margin-top: 10px;
+    }
+
+    .btn-neon.red {
+        border-color: #ff004c;
+        text-shadow: 0 0 5px #ff004c;
+        box-shadow: inset 0 0 10px rgba(255,0,76,0.2);
+    }
+
+    /* Hover sáng rực lên */
+    .btn-neon.blue:hover {
+        background: #00c6ff;
+        color: #000;
+        box-shadow: 0 0 20px #00c6ff, 0 0 40px #00c6ff;
+    }
+
+    .btn-neon.green:hover {
+        background: #38ef7d;
+        color: #000;
+        box-shadow: 0 0 20px #38ef7d, 0 0 40px #38ef7d;
+    }
+
+    .btn-neon.red:hover {
+        background: #ff004c;
+        color: #000;
+        box-shadow: 0 0 20px #ff004c, 0 0 40px #ff004c;
+    }
+
+/* Chữ nhấp nháy */
+.glow-text {
+    color: #f1c40f;
+    text-shadow: 0 0 8px #f1c40f;
+    font-size: 18px;
+}
+
+/* Khung hiển thị Log như màn hình Hacker */
+#pathLog {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(56, 239, 125, 0.4);
+    padding: 15px;
+    border-radius: 5px;
+    color: #38ef7d;
+    font-family: 'Courier New', Courier, monospace; /* Font code */
+    font-size: 16px;
+    font-weight: bold;
+    min-height: 80px;
+    word-break: break-all;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+/* =========================================
+   KHU VỰC VẼ ĐỒ THỊ BÊN PHẢI
+========================================= */
+.canvas-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: radial-gradient(circle, rgba(20,20,35,0.8) 0%, rgba(10,10,15,0.9) 100%);
+}
+
+#myCanvas {
+    background: #1e1e2f; /* Nền tối để đồ thị sáng lên */
+    border-radius: 10px;
+    border: 2px solid #0ff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2), 0 0 40px rgba(0, 255, 255, 0.1);
+}
