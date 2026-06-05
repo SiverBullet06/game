@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đồ án: Tìm đường về nhà - Nhóm 5</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="control-panel">
+            <h2>ĐIỀU KHIỂN</h2>
+            
+            <label for="mapSelect">Chọn độ khó:</label>
+            <select id="mapSelect">
+                <option value="1">Map 1 - Dễ </option>
+                <option value="2">Map 2 - Khó </option>
+            </select>
+            <button id="btnLoadMap" class="btn-neon blue">TẢI BẢN ĐỒ</button>
+
+            <hr>
+
+            <label for="startNode">Điểm xuất phát (S):</label>
+            <select id="startNode"></select>
+
+            <label for="goalNode">Điểm đích (G):</label>
+            <select id="goalNode"></select>
+
+            <button id="btnStart" class="btn-neon green">CHẠY TÌM ĐƯỜNG</button>
+            <button id="btnReset" class="btn-neon red">RESET</button>
+
+            <hr>
+            <h3>Trạng Thái: <span id="statusText" class="glow-text">Chưa bắt đầu</span></h3>
+            <p><strong>Lộ trình:</strong></p>
+            <div id="pathLog">...</div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="myCanvas" width="800" height="600"></canvas>
+        </div>
+    </div>
+
+    <script src="base_code.js"></script>
+</body>
+</html>
